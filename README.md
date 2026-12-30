@@ -11,7 +11,7 @@
 リリースにあるパッケージを入れる。
 
 ```sh
-npm install https://github.com/puchinya/soraoto_wasm_external_libs/releases/download/v0.1.1/soraoto-wasm-external-libs-0.1.1.tgz
+npm install https://github.com/puchinya/soraoto_wasm_external_libs/releases/download/v0.1.2/soraoto-wasm-external-libs-0.1.2.tgz
 ```
 
 ```ts
@@ -52,7 +52,7 @@ npm test
 
 ## リリース
 
-`package.json`の`version`を上げ、同じ番号のタグ(`v0.1.1`など)を付けると、GitHub Actionsが試験し、パッケージをリリースに添付する。
+`package.json`の`version`を上げ、同じ番号のタグ(`v0.1.2`など)を付けると、GitHub Actionsが試験し、パッケージをリリースに添付する。
 
 ## ライセンス
 

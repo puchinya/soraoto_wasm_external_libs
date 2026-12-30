@@ -173,9 +173,17 @@ class Formant : public Stage {
     size_t n = peaks.size();
     if (n < 2) return 0;
     // One partial alone tells nothing of an envelope.
-    double all = 0, squares = 0;
-    for (auto &p : peaks) { double x = exp(p.level); all += x; squares += x * x; }
-    float sure = float(min(max((all * all / squares - 1.05) / 0.5, 0.0), 1.0));
+    Peak top = peaks[0]; float other = -1e9f;
+    for (auto &p : peaks) if (p.level > top.level) top = p;
+    for (auto &p : peaks) {
+      double d = std::abs(p.at - top.at);
+      if (d < 1) continue;
+      // What the window lets through of the strongest one is no partial.
+      double leak = d < 2 ? 0 : 1 - 2 * log(d * (d * d - 1));
+      if (p.level - top.level > leak) other = max(other, p.level - top.level);
+    }
+    // All of it from 30 dB below the strongest one, and nothing from 50 dB.
+    float sure = min(max((other + 11.5f) / 4.6f, 0.0f), 1.0f);
     // A partial of its own is no formant: the envelope falls by at most this much from peak to peak.
     auto fall = [](float a, float b) { return 35.0f * float(log(b / a)) / 0.6931f; };
     for (size_t i = 1; i < n; i++) peaks[i].level = max(peaks[i].level, peaks[i - 1].level - fall(peaks[i - 1].at, peaks[i].at));
