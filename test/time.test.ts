@@ -15,6 +15,17 @@ test("what sounds at a time sounds at the place that belongs to it", () => {
     for (const c of CLICKS) assert(Math.abs(late(out, c * ratio)) < 2, `${ratio} ${transpose} ${formant}: ${late(out, c * ratio)} ms`);
   }
 });
+test("a stroke stays one stroke wherever it lies", () => {
+  const n = 12 * RATE, at = Array.from({ length: 22 }, (_, k) => Math.round((0.5 + k * 0.5037) * RATE)), x = new Float32Array(n);
+  for (const c of at) for (let i = 0; i < 300; i++) x[c + i] = 0.8 * Math.sin(i * 0.3) * Math.exp(-i / 60);
+  for (const [ratio, transpose] of [[0.5, 1], [0.6, 1], [0.8, 1], [1.25, 1], [1.5, 1], [2, 1], [1, 1.2]]) {
+    const [out] = change([x], { ...longer(n, ratio), transpose });
+    for (const c of at) {
+      const want = Math.round(c * ratio), top = (skip: number) => { let best = 0, where = 0; for (let i = want - 4000; i < want + 4000; i++) if (Math.abs(i - skip) > 200 && Math.abs(out[i]) > best) [best, where] = [Math.abs(out[i]), i]; return [best, where]; }, [loud, where] = top(-1e9), [other] = top(where);
+      assert(Math.abs(where - want) < 0.002 * RATE && other < 0.25 * loud, `${ratio} ${transpose}: ${((where - want) / RATE) * 1000} ms, and ${other / loud} of it elsewhere`);
+    }
+  }
+});
 test("the speed changes at the places of the map", () => {
   // 1 s as it is, 1 s twice as long, and the rest shorter.
   const map: Place[] = [[0, 0], [RATE, RATE], [3 * RATE, 2 * RATE], [3.6 * RATE, 3 * RATE]], [out] = change([clicks()], { frames: 3.6 * RATE, map });

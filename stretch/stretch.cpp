@@ -66,7 +66,8 @@ class Time : public Stage {
   }
 public:
   Time(int channels, float rate, const vector<Point> &points, long begin, long stop) : points(points), held(channels), begin(begin), stop(stop) {
-    engine.presetDefault(channels, rate);
+    // Blocks lie half as far apart as the library has them. Further apart, a stroke comes twice.
+    engine.configure(channels, int(rate * 0.12), int(rate * 0.015));
     step = engine.intervalSamples();
     // Blocks that begin before the first sample still reach into it.
     lead = (engine.blockSamples() + engine.outputLatency()) / step + 1;
