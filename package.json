@@ -1,0 +1,15 @@
+{
+  "name": "soraoto-wasm-external-libs",
+  "version": "0.1.0",
+  "description": "Libraries of others for browsers and Node.js, as small WebAssembly modules: time stretching, transposing and formant shifting",
+  "license": "MIT",
+  "repository": "github:puchinya/soraoto_wasm_external_libs",
+  "type": "module",
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" }, "./stretch.wasm": "./dist/stretch.wasm" },
+  "files": ["dist", "LICENSE", "README.md"],
+  "scripts": {
+    "build": "node build.ts && tsc -p .",
+    "test": "node --test test/*.test.ts"
+  },
+  "devDependencies": { "@types/node": "24.19.5", "typescript": "6.0.3" }
+}
