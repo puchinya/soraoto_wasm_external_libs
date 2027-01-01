@@ -6,10 +6,10 @@ Use `rtk` before shell commands. Use `rtk gh` for GitHub operations and `rtk git
 
 ## Scope and authority
 
-`soraoto_wasm_external_libs` builds libraries of other authors as small WebAssembly modules for [soraotoDSL](https://github.com/puchinya/soraoto_dsl). Audio codecs belong to [soraoto_wasm_codecs](https://github.com/puchinya/soraoto_wasm_codecs).
+`soraoto_wasm_external_libs` builds libraries of other authors as small WebAssembly modules for [Soraoto DSL](https://github.com/puchinya/soraoto_dsl). Audio codecs belong to [soraoto_wasm_codecs](https://github.com/puchinya/soraoto_wasm_codecs).
 
 - Start documentation lookup at [`docs/README.md`](docs/README.md).
-- `docs/specs/` owns what can be observed from outside (WHAT). It cannot redefine the soraotoDSL language, which `soraoto_dsl` owns (`docs/specs/soraotoDSL/`).
+- `docs/specs/` owns what can be observed from outside (WHAT). It cannot redefine the Soraoto DSL language, which `soraoto_dsl` owns (`docs/specs/soraotoDSL/`).
 - `docs/design/` owns the implementation and the reasons for it (HOW).
 - Source code is the implementation, and tests (`test/`) are executable evidence.
 

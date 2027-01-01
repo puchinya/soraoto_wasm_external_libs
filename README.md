@@ -1,6 +1,6 @@
 # soraoto_wasm_external_libs
 
-ほかの作者のライブラリを、ブラウザとNode.jsで動く小さなWebAssemblyにしたもの。[soraoto](https://github.com/puchinya/soraoto_dsl)のために作った。オーディオのコーデックは、別のリポジトリ[soraoto_wasm_codecs](https://github.com/puchinya/soraoto_wasm_codecs)にある。
+ほかの作者のライブラリを、ブラウザとNode.jsで動く小さなWebAssemblyにしたもの。[Soraoto](https://github.com/puchinya/soraoto_dsl)のために作った。オーディオのコーデックは、別のリポジトリ[soraoto_wasm_codecs](https://github.com/puchinya/soraoto_wasm_codecs)にある。
 
 | モジュール | 働き | 元のライブラリ |
 |---|---|---|
